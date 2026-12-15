@@ -1,0 +1,32 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(palette, out):
+    return subprocess.run([sys.executable, str(ROOT / "tools/build.py"), "--palette", str(palette), "--out", str(out)],
+                          capture_output=True, text=True)
+
+
+def test_build_writes_four_files(tmp_path):
+    r = run(ROOT / "palette.json", tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "NetstackDark.theme.json", "NetstackDark.xml",
+        "NetstackHighContrast.theme.json", "NetstackHighContrast.xml"]
+
+
+def test_build_fails_without_writing(tmp_path):
+    p = json.loads((ROOT / "palette.json").read_text())
+    p["variants"]["dark"]["tokens"]["string"]["color"] = "#1A1A1A"
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(p))
+    out = tmp_path / "out"
+    out.mkdir()
+    r = run(bad, out)
+    assert r.returncode == 1
+    assert "string" in r.stderr
+    assert list(out.iterdir()) == []

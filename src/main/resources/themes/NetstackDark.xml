@@ -1,0 +1,198 @@
+<scheme name="Netstack Dark" version="142" parent_scheme="Darcula">
+  <colors>
+    <option name="CARET_COLOR" value="F1E43A" />
+    <option name="CARET_ROW_COLOR" value="151225" />
+    <option name="SELECTION_BACKGROUND" value="3B3517" />
+    <option name="SELECTION_FOREGROUND" value="E6E3EF" />
+    <option name="LINE_NUMBERS_COLOR" value="4E4A6B" />
+    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="F1E43A" />
+    <option name="GUTTER_BACKGROUND" value="0D0B16" />
+    <option name="INDENT_GUIDE" value="24223A" />
+    <option name="SELECTED_INDENT_GUIDE" value="4E4A6B" />
+    <option name="RIGHT_MARGIN_COLOR" value="24223A" />
+    <option name="WHITESPACES" value="24223A" />
+    <option name="TEARLINE_COLOR" value="24223A" />
+    <option name="CONSOLE_BACKGROUND_KEY" value="0D0B16" />
+    <option name="ADDED_LINES_COLOR" value="65FF9F" />
+    <option name="MODIFIED_LINES_COLOR" value="6B6DFF" />
+    <option name="DELETED_LINES_COLOR" value="F50354" />
+    <option name="FILESTATUS_ADDED" value="65FF9F" />
+    <option name="FILESTATUS_MODIFIED" value="6B6DFF" />
+    <option name="FILESTATUS_DELETED" value="9A96B5" />
+    <option name="FILESTATUS_UNKNOWN" value="FF8A2B" />
+    <option name="FILESTATUS_IGNORED" value="4E4A6B" />
+  </colors>
+  <attributes>
+    <option name="TEXT">
+      <value>
+        <option name="FOREGROUND" value="E6E3EF" />
+        <option name="BACKGROUND" value="0D0B16" />
+      </value>
+    </option>
+    <option name="DEFAULT_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="F50354" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="DEFAULT_FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="6B6DFF" />
+      </value>
+    </option>
+    <option name="DEFAULT_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="6B6DFF" />
+      </value>
+    </option>
+    <option name="DEFAULT_INSTANCE_METHOD">
+      <value>
+        <option name="FOREGROUND" value="6B6DFF" />
+      </value>
+    </option>
+    <option name="DEFAULT_STATIC_METHOD">
+      <value>
+        <option name="FOREGROUND" value="6B6DFF" />
+      </value>
+    </option>
+    <option name="DEFAULT_CLASS_NAME">
+      <value>
+        <option name="FOREGROUND" value="0AAE85" />
+      </value>
+    </option>
+    <option name="DEFAULT_INTERFACE_NAME">
+      <value>
+        <option name="FOREGROUND" value="0AAE85" />
+      </value>
+    </option>
+    <option name="DEFAULT_CLASS_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="0AAE85" />
+      </value>
+    </option>
+    <option name="DEFAULT_STRING">
+      <value>
+        <option name="FOREGROUND" value="65FF9F" />
+      </value>
+    </option>
+    <option name="DEFAULT_VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="65FF9F" />
+      </value>
+    </option>
+    <option name="DEFAULT_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="FF8A2B" />
+      </value>
+    </option>
+    <option name="DEFAULT_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="FF8A2B" />
+      </value>
+    </option>
+    <option name="DEFAULT_STATIC_FIELD">
+      <value>
+        <option name="FOREGROUND" value="FF8A2B" />
+      </value>
+    </option>
+    <option name="DEFAULT_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="77729A" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="77729A" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="77729A" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_IDENTIFIER">
+      <value>
+        <option name="FOREGROUND" value="E6E3EF" />
+      </value>
+    </option>
+    <option name="DEFAULT_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="E6E3EF" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="ERRORS_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="F50354" />
+        <option name="EFFECT_TYPE" value="2" />
+        <option name="ERROR_STRIPE_COLOR" value="F50354" />
+      </value>
+    </option>
+    <option name="WARNING_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="FF8A2B" />
+        <option name="EFFECT_TYPE" value="2" />
+        <option name="ERROR_STRIPE_COLOR" value="FF8A2B" />
+      </value>
+    </option>
+    <option name="SEARCH_RESULT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="3B3517" />
+        <option name="ERROR_STRIPE_COLOR" value="F1E43A" />
+      </value>
+    </option>
+    <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="2C2650" />
+      </value>
+    </option>
+    <option name="MATCHED_BRACE_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="F1E43A" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="CONSOLE_NORMAL_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="E6E3EF" />
+      </value>
+    </option>
+    <option name="CONSOLE_ERROR_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="F50354" />
+      </value>
+    </option>
+    <option name="CONSOLE_SYSTEM_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="9A96B5" />
+      </value>
+    </option>
+    <option name="CONSOLE_USER_INPUT">
+      <value>
+        <option name="FOREGROUND" value="65FF9F" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DIFF_INSERTED">
+      <value>
+        <option name="BACKGROUND" value="0F2A1C" />
+        <option name="ERROR_STRIPE_COLOR" value="65FF9F" />
+      </value>
+    </option>
+    <option name="DIFF_DELETED">
+      <value>
+        <option name="BACKGROUND" value="33101A" />
+        <option name="ERROR_STRIPE_COLOR" value="F50354" />
+      </value>
+    </option>
+    <option name="DIFF_MODIFIED">
+      <value>
+        <option name="BACKGROUND" value="1A1D40" />
+        <option name="ERROR_STRIPE_COLOR" value="6B6DFF" />
+      </value>
+    </option>
+  </attributes>
+</scheme>
