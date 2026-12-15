@@ -106,7 +106,9 @@ def render_preview(scheme_path: Path, out: Path, size: int = 18) -> tuple[Path, 
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from palette import load_palette
     res = ROOT / "src/main/resources/themes"
-    for file, tag in [("NetstackDark.xml", "dark"), ("NetstackHighContrast.xml", "hc")]:
-        print(render_preview(res / file, ROOT / f"docs/preview-{tag}.png")[0])
+    for tag, v in load_palette()["variants"].items():
+        print(render_preview(res / f"{v['file']}.xml", ROOT / f"docs/preview-{tag}.png")[0])
     sys.exit(0)
