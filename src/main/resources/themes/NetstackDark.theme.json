@@ -1,7 +1,7 @@
 {
   "name": "Netstack Dark",
   "dark": true,
-  "author": "Netstack contributors",
+  "author": "Baruek",
   "editorScheme": "/themes/NetstackDark.xml",
   "colors": {
     "bg": "#0F0F0F",

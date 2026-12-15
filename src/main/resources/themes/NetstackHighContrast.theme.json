@@ -1,7 +1,7 @@
 {
   "name": "Netstack High Contrast",
   "dark": true,
-  "author": "Netstack contributors",
+  "author": "Baruek",
   "editorScheme": "/themes/NetstackHighContrast.xml",
   "colors": {
     "bg": "#000000",

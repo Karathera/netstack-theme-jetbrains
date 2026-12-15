@@ -57,3 +57,15 @@ def test_no_third_party_marks(jar):
     for n in z.namelist():
         text = z.read(n).decode("utf-8", "ignore")
         assert not re.search(r"cyberpunk|2077|cd ?projekt", text, re.I), n
+
+
+def test_vendor_and_id(jar):
+    z = zipfile.ZipFile(jar)
+    root = ET.fromstring(z.read("META-INF/plugin.xml"))
+    assert root.findtext("id") == "com.karathera.netstack-theme"
+    vendor = root.find("vendor")
+    assert vendor.text == "Baruek"
+    assert vendor.get("url") == "https://github.com/Karathera/netstack-theme-jetbrains"
+    assert "TODO" not in z.read("META-INF/plugin.xml").decode()
+    ids = [p.get("id") for p in root.findall("./extensions/themeProvider")]
+    assert all(i.startswith("com.karathera.netstack-theme.") for i in ids)

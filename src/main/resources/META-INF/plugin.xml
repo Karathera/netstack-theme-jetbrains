@@ -1,8 +1,8 @@
 <idea-plugin>
-  <id>com.netstack.theme</id>
+  <id>com.karathera.netstack-theme</id>
   <name>Netstack</name>
   <version>0.1.0</version>
-  <vendor email="TODO@example.com" url="https://example.com/TODO">Netstack</vendor>
+  <vendor url="https://github.com/Karathera/netstack-theme-jetbrains">Baruek</vendor>
   <description><![CDATA[
     Neon-noir dark themes for JetBrains IDEs: <b>Netstack Dark</b> and <b>Netstack High Contrast</b>.
     Red, magenta, cyan and yellow accents on a near-black background, matching the Netstack VS Code theme, with every syntax color tested for
@@ -13,7 +13,7 @@
   <idea-version since-build="233"/>
   <depends>com.intellij.modules.platform</depends>
   <extensions defaultExtensionNs="com.intellij">
-    <themeProvider id="com.netstack.theme.dark" path="/themes/NetstackDark.theme.json"/>
-    <themeProvider id="com.netstack.theme.hc" path="/themes/NetstackHighContrast.theme.json"/>
+    <themeProvider id="com.karathera.netstack-theme.dark" path="/themes/NetstackDark.theme.json"/>
+    <themeProvider id="com.karathera.netstack-theme.hc" path="/themes/NetstackHighContrast.theme.json"/>
   </extensions>
 </idea-plugin>

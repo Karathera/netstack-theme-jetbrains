@@ -53,4 +53,4 @@ Releases: bump `pluginVersion` in `gradle.properties`, add a line to `CHANGELOG.
 
 ## License
 
-MIT
+MIT © Baruek. Source: https://github.com/Karathera/netstack-theme-jetbrains

@@ -78,7 +78,7 @@ def ui_theme(variant: str, p: dict) -> dict:
     return {
         "name": v["name"],
         "dark": True,
-        "author": "Netstack contributors",
+        "author": "Baruek",
         "editorScheme": f"/themes/{v['file']}.xml",
         "colors": colors,
         "ui": ui,
