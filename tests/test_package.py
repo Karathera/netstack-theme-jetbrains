@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from package import package  # noqa: E402
 
-THEMES = ["NetstackDark", "NetstackHighContrast"]
+THEMES = ["NetstackDark", "NetstackHighContrast", "NetstackRed", "NetstackYellow", "NetstackBlue"]
 
 
 @pytest.fixture(scope="module")
@@ -30,7 +30,7 @@ def test_theme_providers_resolve(jar):
     z = zipfile.ZipFile(jar)
     root = ET.fromstring(z.read("META-INF/plugin.xml"))
     providers = root.findall("./extensions/themeProvider")
-    assert len(providers) == 2
+    assert len(providers) == 5
     ids = [p.get("id") for p in providers]
     assert len(set(ids)) == len(ids)
     for p in providers:
@@ -40,7 +40,7 @@ def test_theme_providers_resolve(jar):
 def test_descriptor_fields(jar):
     root = ET.fromstring(zipfile.ZipFile(jar).read("META-INF/plugin.xml"))
     assert root.findtext("name") == "Netstack"
-    assert root.findtext("version") == "0.1.0"
+    assert root.findtext("version") == "0.2.0"
     iv = root.find("idea-version")
     assert iv.get("since-build") == "233" and iv.get("until-build") is None
     assert root.findtext("depends") == "com.intellij.modules.platform"

@@ -92,3 +92,4 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 20 | Accent = keyword red; annotations use function magenta | Separate yellow accent | VS Code theme uses red for cursor, focus and active tab; magenta matches its Python decorators |
 | 21 | Plugin ID `com.karathera.netstack-theme`, vendor "Baruek", URL = GitHub repo, MIT | `com.netstack.theme`; bare `netstack` | Owner's pick: `netstack` alone is too generic; `com.karathera` matches the GitHub org. ID is permanent after first upload |
 | 22 | Vendor email kara@baruek.net in plugin.xml | Leave it to the Marketplace profile only | Approval guidelines require a valid vendor email; set in both places to be safe |
+| 23 | Added Netstack Red / Yellow / Blue variants (v0.2.0); design in the VS Code repo's docs/2026-12-15-palette-generator-design.md | Game company names | Original names; same palette checks per variant |

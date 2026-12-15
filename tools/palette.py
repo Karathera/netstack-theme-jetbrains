@@ -89,11 +89,13 @@ def _hex_at(d: dict, key: str, path: str) -> str:
 
 def load_palette(path: Path = ROOT / "palette.json") -> dict:
     p = json.loads(Path(path).read_text())
+    variants = p.get("variants", {})
+    # dark and hc are the core themes; any extra color variants must have the same shape.
     for name in ("dark", "hc"):
+        if name not in variants:
+            raise PaletteError(f"missing variants.{name}")
+    for name, v in variants.items():
         base = f"variants.{name}"
-        v = p.get("variants", {}).get(name)
-        if v is None:
-            raise PaletteError(f"missing {base}")
         for k in ("bg", "fg", "accent"):
             v[k] = _hex_at(v, k, base)
         for t in TOKENS:

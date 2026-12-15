@@ -14,9 +14,10 @@ def run(palette, out):
 def test_build_writes_four_files(tmp_path):
     r = run(ROOT / "palette.json", tmp_path)
     assert r.returncode == 0, r.stderr
-    assert sorted(p.name for p in tmp_path.iterdir()) == [
-        "NetstackDark.theme.json", "NetstackDark.xml",
-        "NetstackHighContrast.theme.json", "NetstackHighContrast.xml"]
+    names = sorted(p.name for p in tmp_path.iterdir())
+    for t in ["NetstackDark", "NetstackHighContrast", "NetstackRed", "NetstackYellow", "NetstackBlue"]:
+        assert f"{t}.theme.json" in names and f"{t}.xml" in names
+    assert len(names) == 10
 
 
 def test_build_fails_without_writing(tmp_path):

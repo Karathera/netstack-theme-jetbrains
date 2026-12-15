@@ -97,7 +97,7 @@ def test_only_palette_colors(variant):
 
 def test_write_schemes(tmp_path):
     paths = write_schemes(P, tmp_path)
-    assert sorted(p.name for p in paths) == ["NetstackDark.xml", "NetstackHighContrast.xml"]
+    assert {"NetstackDark.xml", "NetstackHighContrast.xml", "NetstackBlue.xml"} <= {p.name for p in paths} and len(paths) == 5
 
 
 # Final review fix: every DefaultLanguageHighlighterColors key must be set, or Darcula's colors leak in.

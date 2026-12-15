@@ -86,3 +86,12 @@ def test_bad_hex_names_its_path(tmp_path):
     with pytest.raises(PaletteError) as e:
         load_palette(f)
     assert "variants.dark.tokens.type" in str(e.value)
+
+
+def test_variants_present_and_pass():
+    p = load_palette(ROOT / "palette.json")
+    assert set(p["variants"]) == {"dark", "hc", "red", "yellow", "blue"}
+    assert p["variants"]["red"]["name"] == "Netstack Red"
+    assert p["variants"]["yellow"]["tokens"]["keyword"]["color"] == "#FF1D01"
+    assert p["variants"]["blue"]["accent"] == "#2D9BFF"
+    check_palette(p)

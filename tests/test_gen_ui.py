@@ -69,5 +69,5 @@ def test_every_color_well_formed(variant):
 
 def test_write_ui(tmp_path):
     paths = write_ui(P, tmp_path)
-    assert sorted(p.name for p in paths) == ["NetstackDark.theme.json", "NetstackHighContrast.theme.json"]
+    assert {"NetstackDark.theme.json", "NetstackHighContrast.theme.json", "NetstackRed.theme.json"} <= {p.name for p in paths} and len(paths) == 5
     json.loads(paths[0].read_text())

@@ -1,0 +1,163 @@
+{
+  "name": "Netstack Yellow",
+  "dark": true,
+  "author": "Baruek",
+  "editorScheme": "/themes/NetstackYellow.xml",
+  "colors": {
+    "bg": "#121109",
+    "fg": "#CBCBCB",
+    "accent": "#F5E400",
+    "panel": "#0F0E07",
+    "panelAlt": "#211F10",
+    "border": "#3A3718",
+    "fgMuted": "#9D9D9D",
+    "selection": "#5C5500",
+    "selectionInactive": "#2E2B0C",
+    "error": "#FF1D01",
+    "warning": "#F5F444",
+    "info": "#FF30F2",
+    "success": "#FF914A",
+    "link": "#FF30F2"
+  },
+  "ui": {
+    "*": {
+      "background": "panel",
+      "foreground": "fg",
+      "infoForeground": "fgMuted",
+      "disabledForeground": "fgMuted",
+      "selectionBackground": "selection",
+      "selectionForeground": "fg",
+      "selectionInactiveBackground": "selectionInactive",
+      "borderColor": "border",
+      "separatorColor": "border",
+      "inactiveBackground": "panel",
+      "hoverBackground": "panelAlt"
+    },
+    "Component": {
+      "focusColor": "accent",
+      "focusedBorderColor": "accent",
+      "borderColor": "border",
+      "errorFocusColor": "error",
+      "warningFocusColor": "warning"
+    },
+    "Editor": {
+      "background": "bg",
+      "foreground": "fg"
+    },
+    "EditorPane": {
+      "background": "bg"
+    },
+    "MainToolbar": {
+      "background": "panel",
+      "Icon.hoverBackground": "panelAlt"
+    },
+    "MainWindow": {
+      "Tab.selectedBackground": "panelAlt"
+    },
+    "ToolWindow": {
+      "background": "panel",
+      "Header": {
+        "background": "panel",
+        "inactiveBackground": "panel"
+      },
+      "HeaderTab": {
+        "selectedInactiveBackground": "panelAlt",
+        "hoverBackground": "panelAlt",
+        "underlineColor": "accent"
+      },
+      "Button": {
+        "selectedBackground": "selection"
+      }
+    },
+    "StatusBar": {
+      "background": "panel",
+      "borderColor": "border"
+    },
+    "EditorTabs": {
+      "background": "panel",
+      "underlinedTabBackground": "bg",
+      "underlineColor": "accent",
+      "underlineHeight": 3,
+      "selectedForeground": "fg",
+      "inactiveMaskColor": "#00000033"
+    },
+    "DefaultTabs": {
+      "underlineColor": "accent",
+      "underlinedTabBackground": "panelAlt"
+    },
+    "TabbedPane": {
+      "underlineColor": "accent",
+      "focusColor": "panelAlt"
+    },
+    "Tree": {
+      "background": "panel",
+      "rowHeight": 22
+    },
+    "List": {
+      "background": "panel"
+    },
+    "Table": {
+      "background": "panel",
+      "gridColor": "border"
+    },
+    "Popup": {
+      "background": "panelAlt",
+      "borderColor": "border",
+      "Header.activeBackground": "panel"
+    },
+    "Button": {
+      "startBackground": "panelAlt",
+      "endBackground": "panelAlt",
+      "startBorderColor": "border",
+      "endBorderColor": "border",
+      "default": {
+        "startBackground": "panelAlt",
+        "endBackground": "panelAlt",
+        "startBorderColor": "accent",
+        "endBorderColor": "accent",
+        "foreground": "accent",
+        "focusColor": "accent"
+      }
+    },
+    "ComboBox": {
+      "background": "panelAlt",
+      "nonEditableBackground": "panelAlt"
+    },
+    "TextField": {
+      "background": "bg"
+    },
+    "TextArea": {
+      "background": "bg"
+    },
+    "ScrollBar": {
+      "thumbColor": "border",
+      "hoverThumbColor": "fgMuted",
+      "Mac.thumbColor": "border",
+      "Mac.hoverThumbColor": "fgMuted"
+    },
+    "ProgressBar": {
+      "progressColor": "accent",
+      "indeterminateStartColor": "accent",
+      "indeterminateEndColor": "info",
+      "passedColor": "success",
+      "failedColor": "error"
+    },
+    "Notification": {
+      "background": "panelAlt",
+      "borderColor": "border",
+      "errorBackground": "panelAlt",
+      "errorForeground": "error"
+    },
+    "Link": {
+      "activeForeground": "link",
+      "hoverForeground": "accent"
+    },
+    "Separator": {
+      "separatorColor": "border"
+    },
+    "SearchMatch": {
+      "startBackground": "accent",
+      "endBackground": "accent"
+    }
+  }
+}
