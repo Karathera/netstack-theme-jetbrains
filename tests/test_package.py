@@ -65,6 +65,7 @@ def test_vendor_and_id(jar):
     assert root.findtext("id") == "com.karathera.netstack-theme"
     vendor = root.find("vendor")
     assert vendor.text == "Baruek"
+    assert vendor.get("email") == "kara@baruek.net"
     assert vendor.get("url") == "https://github.com/Karathera/netstack-theme-jetbrains"
     assert "TODO" not in z.read("META-INF/plugin.xml").decode()
     ids = [p.get("id") for p in root.findall("./extensions/themeProvider")]

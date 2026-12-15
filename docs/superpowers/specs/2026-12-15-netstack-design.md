@@ -91,4 +91,4 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 19 | Added `variable` token; punctuation/operators use body text grey | Punctuation in muted grey | Mirrors the VS Code theme's white variables / grey punctuation |
 | 20 | Accent = keyword red; annotations use function magenta | Separate yellow accent | VS Code theme uses red for cursor, focus and active tab; magenta matches its Python decorators |
 | 21 | Plugin ID `com.karathera.netstack-theme`, vendor "Baruek", URL = GitHub repo, MIT | `com.netstack.theme`; bare `netstack` | Owner's pick: `netstack` alone is too generic; `com.karathera` matches the GitHub org. ID is permanent after first upload |
-| 22 | No vendor email in plugin.xml yet | Placeholder address | Owner hasn't supplied one; Marketplace approval asks for a valid vendor email |
+| 22 | Vendor email kara@baruek.net in plugin.xml | Leave it to the Marketplace profile only | Approval guidelines require a valid vendor email; set in both places to be safe |
