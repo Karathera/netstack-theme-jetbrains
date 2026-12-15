@@ -58,6 +58,10 @@ SAMPLE = [
 ]
 
 
+def _colors(path: Path) -> dict:
+    return {o.get("name"): o.get("value") for o in ET.parse(path).getroot().find("colors")}
+
+
 def _scheme(path: Path):
     root = ET.parse(path).getroot()
     attrs = {}
@@ -71,8 +75,12 @@ def _rgb(h: str):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+CARET_LINE = 12  # the `if dial(...)` line: shows current-line, caret and active line number together
+
+
 def render_preview(scheme_path: Path, out: Path, size: int = 18) -> tuple[Path, dict]:
     name, attrs = _scheme(scheme_path)
+    cols = _colors(scheme_path)
     text = attrs["TEXT"]
     bg, fg = _rgb(text["BACKGROUND"]), _rgb(text["FOREGROUND"])
     found = find_fonts()
@@ -81,12 +89,24 @@ def render_preview(scheme_path: Path, out: Path, size: int = 18) -> tuple[Path, 
     found["3"] = found["1"]  # bold-italic falls back to bold
     fonts = {k: ImageFont.truetype(str(f), size) for k, f in found.items()}
     cw, lh, pad = fonts[None].getlength("M"), int(size * 1.6), 28
-    width = int(pad * 2 + cw * max(sum(len(s) for s, _ in line) for line in SAMPLE if line))
+    gutter = int(cw * 4)
+    width = int(pad * 2 + gutter + cw * max(sum(len(s) for s, _ in line) for line in SAMPLE if line))
     img = Image.new("RGB", (width, pad * 2 + lh * len(SAMPLE)), bg)
     d = ImageDraw.Draw(img)
     boxes = {}
+    # Current line, gutter and caret are where the color variants differ most, so draw them.
+    cy = pad + CARET_LINE * lh - (lh - size) // 2
+    d.rectangle((0, cy, width, cy + lh - 1), fill=_rgb(cols["CARET_ROW_COLOR"]))
+    boxes["caret_row"] = (0, cy, width, cy + lh - 1)
+    for row in range(len(SAMPLE)):
+        num, y = f"{row + 1:>2}", pad + row * lh
+        active = row == CARET_LINE
+        color = _rgb(cols["LINE_NUMBER_ON_CARET_ROW_COLOR" if active else "LINE_NUMBERS_COLOR"])
+        d.text((pad, y), num, fill=color, font=fonts[None])
+        if active:
+            boxes["active_line_number"] = (pad, y, int(pad + cw * 2), y + size)
     for row, line in enumerate(SAMPLE):
-        x, y = pad, pad + row * lh
+        x, y = pad + gutter, pad + row * lh
         for seg, tok in line:
             a = attrs.get(ATTR.get(tok, ""), {})
             color = _rgb(a["FOREGROUND"]) if "FOREGROUND" in a else fg
@@ -100,6 +120,9 @@ def render_preview(scheme_path: Path, out: Path, size: int = 18) -> tuple[Path, 
             if tok and tok not in boxes and seg.strip():
                 boxes[tok] = (int(x), y, int(x2), y + size)
             x = x2
+        if row == CARET_LINE:
+            d.rectangle((int(x) + 1, y - 2, int(x) + 3, y + size + 2), fill=_rgb(cols["CARET_COLOR"]))
+            boxes["caret"] = (int(x), y - 2, int(x) + 4, y + size + 2)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
     return out, boxes
