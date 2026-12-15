@@ -145,5 +145,5 @@ def test_vscode_role_mapping(variant):
     assert a["DEFAULT_INSTANCE_FIELD"]["FOREGROUND"] == tok["variable"]
     assert a["DEFAULT_METADATA"]["FOREGROUND"] == tok["function"]
     assert a["DEFAULT_SEMICOLON"]["FOREGROUND"] == hx(v["fg"])
-    assert c["LINE_NUMBER_ON_CARET_ROW_COLOR"] == tok["type"]
+    assert c["LINE_NUMBER_ON_CARET_ROW_COLOR"] == hx(v["ui"]["line_number_active"])
     assert c["CARET_COLOR"] == hx(v["accent"])

@@ -51,7 +51,8 @@
         "line_number": "#FF9600",
         "diff_inserted": "#232B14",
         "diff_deleted": "#3C0C0C",
-        "diff_modified": "#0E2A36"
+        "diff_modified": "#0E2A36",
+        "line_number_active": "#22EBFF"
       }
     },
     "hc": {
@@ -104,7 +105,8 @@
         "line_number": "#FFA733",
         "diff_inserted": "#22380F",
         "diff_deleted": "#520000",
-        "diff_modified": "#0F3348"
+        "diff_modified": "#0F3348",
+        "line_number_active": "#3DEEFF"
       }
     },
     "red": {
@@ -157,7 +159,8 @@
         "line_number": "#7A3A40",
         "diff_inserted": "#1E2A14",
         "diff_deleted": "#3C0C0C",
-        "diff_modified": "#2A1030"
+        "diff_modified": "#2A1030",
+        "line_number_active": "#FF0500"
       }
     },
     "yellow": {
@@ -210,7 +213,8 @@
         "line_number": "#7E7830",
         "diff_inserted": "#1E2A10",
         "diff_deleted": "#3C0F0A",
-        "diff_modified": "#2A2810"
+        "diff_modified": "#2A2810",
+        "line_number_active": "#F5E400"
       }
     },
     "blue": {
@@ -263,7 +267,8 @@
         "line_number": "#3F6A9E",
         "diff_inserted": "#0F2A20",
         "diff_deleted": "#330C14",
-        "diff_modified": "#0E2A48"
+        "diff_modified": "#0E2A48",
+        "line_number_active": "#2D9BFF"
       }
     }
   }

@@ -59,7 +59,7 @@ def scheme_xml(variant: str, p: dict) -> str:
     for name, val in [
         ("CARET_COLOR", v["accent"]), ("CARET_ROW_COLOR", u["caret_row"]),
         ("SELECTION_BACKGROUND", u["editor_selection"]), ("SELECTION_FOREGROUND", v["fg"]),
-        ("LINE_NUMBERS_COLOR", u["line_number"]), ("LINE_NUMBER_ON_CARET_ROW_COLOR", t["type"]["color"]),
+        ("LINE_NUMBERS_COLOR", u["line_number"]), ("LINE_NUMBER_ON_CARET_ROW_COLOR", u["line_number_active"]),
         ("GUTTER_BACKGROUND", v["bg"]), ("INDENT_GUIDE", u["border"]),
         ("SELECTED_INDENT_GUIDE", u["line_number"]), ("RIGHT_MARGIN_COLOR", u["border"]),
         ("WHITESPACES", u["border"]), ("TEARLINE_COLOR", u["border"]),

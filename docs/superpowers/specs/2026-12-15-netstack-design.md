@@ -93,3 +93,4 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 21 | Plugin ID `com.karathera.netstack-theme`, vendor "Baruek", URL = GitHub repo, MIT | `com.netstack.theme`; bare `netstack` | Owner's pick: `netstack` alone is too generic; `com.karathera` matches the GitHub org. ID is permanent after first upload |
 | 22 | Vendor email kara@baruek.net in plugin.xml | Leave it to the Marketplace profile only | Approval guidelines require a valid vendor email; set in both places to be safe |
 | 23 | Added Netstack Red / Yellow / Blue variants (v0.2.0); design in the VS Code repo's docs/2026-12-15-palette-generator-design.md | Game company names | Original names; same palette checks per variant |
+| 24 | Active line number = new palette key `line_number_active` (type cyan in Dark/HC, accent in Red/Yellow/Blue) | Always type cyan | Approved variant design puts the accent on the active line number |

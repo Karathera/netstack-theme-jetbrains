@@ -74,7 +74,7 @@ def delta_e(a: str, b: str, vision: str = "normal") -> float:
 
 TOKENS = ("keyword", "function", "type", "string", "constant", "comment", "variable")
 UI_KEYS = ("panel", "panel_alt", "border", "fg_muted", "selection", "selection_inactive",
-           "editor_selection", "caret_row", "line_number", "diff_inserted", "diff_deleted", "diff_modified")
+           "editor_selection", "caret_row", "line_number", "line_number_active", "diff_inserted", "diff_deleted", "diff_modified")
 
 
 def _hex_at(d: dict, key: str, path: str) -> str:
