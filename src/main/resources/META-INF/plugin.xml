@@ -1,0 +1,19 @@
+<idea-plugin>
+  <id>com.netstack.theme</id>
+  <name>Netstack</name>
+  <version>0.1.0</version>
+  <vendor email="TODO@example.com" url="https://example.com/TODO">Netstack</vendor>
+  <description><![CDATA[
+    Neon-noir dark themes for JetBrains IDEs: <b>Netstack Dark</b> and <b>Netstack High Contrast</b>.
+    Electric accents on a deep violet-black background, with every syntax color tested for
+    contrast and for red-green and blue-yellow color-vision deficiency. Keywords are bold and
+    comments italic, so token types stay distinct without relying on hue alone.
+  ]]></description>
+  <change-notes><![CDATA[<b>0.1.0</b> First release: Netstack Dark and Netstack High Contrast.]]></change-notes>
+  <idea-version since-build="233"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="com.netstack.theme.dark" path="/themes/NetstackDark.theme.json"/>
+    <themeProvider id="com.netstack.theme.hc" path="/themes/NetstackHighContrast.theme.json"/>
+  </extensions>
+</idea-plugin>
