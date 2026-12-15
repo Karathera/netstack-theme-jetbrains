@@ -78,3 +78,6 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 8 | Keyword red deepened to crimson | `#FF4F6E` | Keeps it apart from orange constants under deuteranopia |
 | 9 | HC syntax colors ≥7:1 | 4.5:1 floor | A high-contrast theme should meet the stricter contrast level |
 | 6 | Token separation by style + brightness | Hue only | Owner's colorblind-friendly requirement |
+| 10 | IntelliJ Platform Gradle Plugin 2.20.1, target IDE `intellijIdea("2026.3")` | `intellijIdeaCommunity` | Versions shown in JetBrains' Gradle plugin docs (retrieved 2026-12-15); recheck for a newer 2.x before first CI run |
+| 11 | Gradle wrapper 9.0.0 | Local Gradle 8.14 | Gradle plugin 2.x requires Gradle ≥9.0.0 |
+| 12 | Placeholder plugin ID `com.netstack.theme`, vendor email/URL TODO | — | Owner supplies real vendor details before upload |
