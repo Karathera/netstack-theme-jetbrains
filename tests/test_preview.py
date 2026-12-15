@@ -18,8 +18,10 @@ def colors_in(img, box):
 
 @pytest.mark.skipif(__import__("preview").find_fonts() is None, reason="no supported monospace font installed")
 def test_preview_reads_scheme(tmp_path):
-    xml = scheme_xml("dark", load_palette(ROOT / "palette.json"))
-    altered = xml.replace('"DEFAULT_KEYWORD">\n      <value>\n        <option name="FOREGROUND" value="F50354"',
+    pal = load_palette(ROOT / "palette.json")
+    kw = pal["variants"]["dark"]["tokens"]["keyword"]["color"].lstrip("#")
+    xml = scheme_xml("dark", pal)
+    altered = xml.replace(f'"DEFAULT_KEYWORD">\n      <value>\n        <option name="FOREGROUND" value="{kw}"',
                           '"DEFAULT_KEYWORD">\n      <value>\n        <option name="FOREGROUND" value="00FF00"')
     assert altered != xml
     scheme = tmp_path / "s.xml"
@@ -27,7 +29,7 @@ def test_preview_reads_scheme(tmp_path):
     png, boxes = render_preview(scheme, tmp_path / "p.png")
     img = Image.open(png).convert("RGB")
     assert (0, 255, 0) in colors_in(img, boxes["keyword"])
-    assert (0xF5, 0x03, 0x54) not in colors_in(img, boxes["keyword"])
+    assert tuple(int(kw[i:i + 2], 16) for i in (0, 2, 4)) not in colors_in(img, boxes["keyword"])
 
 
 def test_font_lookup_returns_none_when_no_fonts(tmp_path):

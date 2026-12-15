@@ -5,19 +5,19 @@
   "editorScheme": "/themes/NetstackHighContrast.xml",
   "colors": {
     "bg": "#000000",
-    "fg": "#FFFFFF",
-    "accent": "#FFF04D",
+    "fg": "#BDBDBD",
+    "accent": "#FF6A64",
     "panel": "#000000",
-    "panelAlt": "#0E0C17",
-    "border": "#5A5675",
-    "fgMuted": "#C9C6DD",
-    "selection": "#3A3270",
-    "selectionInactive": "#262046",
-    "error": "#FF6675",
-    "warning": "#FF912D",
-    "info": "#8A8FFF",
-    "success": "#55FF98",
-    "link": "#8A8FFF"
+    "panelAlt": "#141414",
+    "border": "#5C5C5C",
+    "fgMuted": "#C8C8C8",
+    "selection": "#A00000",
+    "selectionInactive": "#4A1010",
+    "error": "#FF6A64",
+    "warning": "#F3F259",
+    "info": "#FF5CF5",
+    "success": "#FFA461",
+    "link": "#FF5CF5"
   },
   "ui": {
     "*": {

@@ -46,22 +46,23 @@ them daily and lists them publicly. Claude does all of the writing and building.
 - GitHub Actions: build + verify on push; publish on tag (after the first manual upload).
 - Plugin: name "Netstack", ID `com.<owner>.netstack`, MIT license, 40×40 SVG logo (original mark).
 
-## Palette (approved via preview, editable)
-Dark bg `#0D0B16`, text `#E6E3EF`; HC bg `#000000`, text `#FFFFFF`.
+## Palette (matched to the owner's VS Code Netstack theme, shades tuned by script)
+Dark bg `#0F0F0F`, text `#CBCBCB`, caret line `#171717`; HC bg `#000000`, text `#BDBDBD`, caret line `#0B0B0B`.
 
-| Token    | Dark      | HC        | Style  |
-|----------|-----------|-----------|--------|
-| keyword           | `#F50354` (red)          | `#FF6675` | bold   |
-| function          | `#6B6DFF` (violet-blue)  | `#8A8FFF` | —      |
-| type              | `#0AAE85` (teal)         | `#05B888` | —      |
-| string            | `#65FF9F` (bright green) | `#55FF98` | —      |
-| constant / number | `#FF8A2B` (orange)       | `#FF912D` | —      |
-| comment           | `#7D78A2` (grey)         | `#A6A1C8` | italic |
-| accent            | `#F1E43A`                | `#FFF04D` | caret, selection, active tab |
+| Token             | Dark      | HC        | VS Code   | Style  |
+|-------------------|-----------|-----------|-----------|--------|
+| keyword           | `#FF0500` | `#FF6A64` | `#FF0000` | bold (added for CVD backup) |
+| function          | `#FF30F2` | `#FF5CF5` | `#FF30F2` | — |
+| type              | `#22EBFF` | `#3DEEFF` | `#00E7FF` | — |
+| string            | `#FF914A` | `#FFA461` | `#FF924C` | — |
+| constant / number | `#F5F444` | `#F3F259` | `#FFFF4E` | — |
+| comment           | `#03D27B` | `#1BD18C` | `#1CD677` | italic |
+| variable          | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | — |
+| accent (caret, focus, active tab) | `#FF0500` | `#FF6A64` | `#FF0000` | |
+| line numbers / active | `#FF9600` / type | `#FFA733` / type | `#FF9600` / `#00FFFF` | |
 
-Contrast (on both the editor background and the caret line): every Dark syntax color ≥4.5:1; every HC color ≥7:1.
-Separation check (Machado 2009 CVD simulation, CIELAB ΔE): the worst pair of syntax tokens
-across normal, deutan, protan and tritan vision is ≥18 (accent vs text under tritan: 16.8).
+Contrast on both the editor background and the caret line: Dark ≥4.5:1, HC ≥7:1.
+CVD separation: worst pair ΔE ≥15.5 in both variants (VS Code originals: 12.2).
 
 ## Left to the builder
 Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
@@ -86,3 +87,6 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 15 | Identifier-under-caret = accent underline, no background tint | Tinted background | A tint drops token contrast below the floor |
 | 16 | Gradle Python interpreter configurable (`-Ppython=`; default `py` on Windows) | Hard-coded `python3` | Owner's desktop runs Windows |
 | 17 | Build renders all four files in memory, then writes atomically; palette errors name the key path | Write as generated | Final review: a missing key left a half-updated theme set |
+| 18 | Palette matched to the owner's VS Code Netstack theme (red keywords, magenta functions, cyan types, orange strings, yellow constants, green comments, white variables) | Keep the approved draft palette; match VS Code exactly | Owner's pick (option 1): same look across editors; minimal shade tweaks lift worst CVD pair from 12.2 to 15.5 |
+| 19 | Added `variable` token; punctuation/operators use body text grey | Punctuation in muted grey | Mirrors the VS Code theme's white variables / grey punctuation |
+| 20 | Accent = keyword red; annotations use function magenta | Separate yellow accent | VS Code theme uses red for cursor, focus and active tab; magenta matches its Python decorators |

@@ -25,13 +25,20 @@ def test_shipped_palette_passes():
     check_palette(load_palette(ROOT / "palette.json"))
 
 
-def test_shipped_palette_matches_spec():
+def test_shipped_palette_matches_vscode_theme():
+    # Shades tuned from the owner's VS Code Netstack theme to pass contrast and CVD checks.
     p = load_palette(ROOT / "palette.json")
-    t = p["variants"]["dark"]["tokens"]
-    assert t["keyword"] == {"color": "#F50354", "style": "bold"}
-    assert t["comment"] == {"color": "#7D78A2", "style": "italic"}
-    assert t["string"]["color"] == "#65FF9F"
-    assert p["variants"]["hc"]["tokens"]["function"]["color"] == "#8A8FFF"
+    d = p["variants"]["dark"]
+    assert d["bg"] == "#0F0F0F" and d["fg"] == "#CBCBCB"
+    t = d["tokens"]
+    assert t["keyword"] == {"color": "#FF0500", "style": "bold"}
+    assert t["function"]["color"] == "#FF30F2"
+    assert t["type"]["color"] == "#22EBFF"
+    assert t["string"]["color"] == "#FF914A"
+    assert t["constant"]["color"] == "#F5F444"
+    assert t["comment"] == {"color": "#03D27B", "style": "italic"}
+    assert t["variable"]["color"] == "#FFFFFF"
+    assert p["variants"]["hc"]["tokens"]["keyword"]["color"] == "#FF6A64"
 
 
 def test_low_contrast_fails():

@@ -5,7 +5,7 @@
   <vendor email="TODO@example.com" url="https://example.com/TODO">Netstack</vendor>
   <description><![CDATA[
     Neon-noir dark themes for JetBrains IDEs: <b>Netstack Dark</b> and <b>Netstack High Contrast</b>.
-    Electric accents on a deep violet-black background, with every syntax color tested for
+    Red, magenta, cyan and yellow accents on a near-black background, matching the Netstack VS Code theme, with every syntax color tested for
     contrast and for red-green and blue-yellow color-vision deficiency. Keywords are bold and
     comments italic, so token types stay distinct without relying on hue alone.
   ]]></description>

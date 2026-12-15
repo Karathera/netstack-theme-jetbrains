@@ -2,7 +2,7 @@
 
 Neon-noir dark themes for JetBrains IDEs (IntelliJ IDEA, GoLand, PyCharm, CLion, Rider, and the rest, 2023.3+).
 
-- **Netstack Dark**: electric accents on a deep violet-black background.
+- **Netstack Dark**: red, magenta, cyan and yellow on near-black; matches the Netstack VS Code theme.
 - **Netstack High Contrast**: pure black background, every syntax color at least 7:1 contrast.
 
 ![Netstack Dark](docs/preview-dark.png)
@@ -20,11 +20,12 @@ Token types also differ by style, not hue alone: **keywords are bold**, *comment
 | Token | Color | Style |
 |---|---|---|
 | Keyword | red | bold |
-| Function | violet-blue | |
-| Type | teal | |
-| String | bright green | |
-| Constant / number | orange | |
-| Comment | grey | italic |
+| Function | magenta | |
+| Type | cyan | |
+| String | orange | |
+| Constant / number | yellow | |
+| Comment | green | italic |
+| Variable | white | |
 
 ## Install
 

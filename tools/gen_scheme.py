@@ -20,19 +20,19 @@ TOKEN_KEYS = {
 
 # Every other DefaultLanguageHighlighterColors key. Unset keys fall back to Darcula's own colors,
 # which would leak non-palette (and lower-contrast) colors into Java, Kotlin, Python, C and markup.
-# Roles: a token name, "fg" (body text) or "muted" (punctuation); optional font type and effect.
+# Roles: a token name or "fg" (body text, as VS Code uses for punctuation); optional font type and effect.
 EXTRA_KEYS = {
-    "DEFAULT_IDENTIFIER": ("fg",), "DEFAULT_LOCAL_VARIABLE": ("fg",),
-    "DEFAULT_REASSIGNED_LOCAL_VARIABLE": ("fg", None, "1"), "DEFAULT_GLOBAL_VARIABLE": ("fg", "1"),
+    "DEFAULT_IDENTIFIER": ("variable",), "DEFAULT_LOCAL_VARIABLE": ("variable",),
+    "DEFAULT_REASSIGNED_LOCAL_VARIABLE": ("variable", None, "1"), "DEFAULT_GLOBAL_VARIABLE": ("variable", "1"),
+    "DEFAULT_INSTANCE_FIELD": ("variable",),
     "DEFAULT_PARAMETER": ("fg", "2"), "DEFAULT_REASSIGNED_PARAMETER": ("fg", "2", "1"),
-    "DEFAULT_INSTANCE_FIELD": ("fg",),
     "DEFAULT_OPERATION_SIGN": ("fg",), "DEFAULT_BRACES": ("fg",), "DEFAULT_PARENTHS": ("fg",),
-    "DEFAULT_BRACKETS": ("fg",), "DEFAULT_DOT": ("muted",), "DEFAULT_SEMICOLON": ("muted",),
-    "DEFAULT_COMMA": ("muted",), "DEFAULT_LABEL": ("constant", "2"),
+    "DEFAULT_BRACKETS": ("fg",), "DEFAULT_DOT": ("fg",), "DEFAULT_SEMICOLON": ("fg",),
+    "DEFAULT_COMMA": ("fg",), "DEFAULT_LABEL": ("constant", "2"),
     "DEFAULT_DOC_COMMENT_TAG": ("comment", "3"), "DEFAULT_DOC_COMMENT_TAG_VALUE": ("type", "2"),
     "DEFAULT_INVALID_STRING_ESCAPE": ("keyword", None, WAVE_UNDERSCORE),
-    "DEFAULT_PREDEFINED_SYMBOL": ("function", "2"), "DEFAULT_HIGHLIGHTED_REFERENCE": ("string", None, "1"),
-    "DEFAULT_METADATA": ("accent",), "DEFAULT_TAG": ("keyword",), "DEFAULT_ATTRIBUTE": ("type",),
+    "DEFAULT_PREDEFINED_SYMBOL": ("type", "2"), "DEFAULT_HIGHLIGHTED_REFERENCE": ("string", None, "1"),
+    "DEFAULT_METADATA": ("function",), "DEFAULT_TAG": ("keyword",), "DEFAULT_ATTRIBUTE": ("constant",),
     "DEFAULT_ENTITY": ("constant",),
 }
 
@@ -59,7 +59,7 @@ def scheme_xml(variant: str, p: dict) -> str:
     for name, val in [
         ("CARET_COLOR", v["accent"]), ("CARET_ROW_COLOR", u["caret_row"]),
         ("SELECTION_BACKGROUND", u["editor_selection"]), ("SELECTION_FOREGROUND", v["fg"]),
-        ("LINE_NUMBERS_COLOR", u["line_number"]), ("LINE_NUMBER_ON_CARET_ROW_COLOR", v["accent"]),
+        ("LINE_NUMBERS_COLOR", u["line_number"]), ("LINE_NUMBER_ON_CARET_ROW_COLOR", t["type"]["color"]),
         ("GUTTER_BACKGROUND", v["bg"]), ("INDENT_GUIDE", u["border"]),
         ("SELECTED_INDENT_GUIDE", u["line_number"]), ("RIGHT_MARGIN_COLOR", u["border"]),
         ("WHITESPACES", u["border"]), ("TEARLINE_COLOR", u["border"]),

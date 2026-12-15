@@ -133,3 +133,17 @@ def test_find_highlight_and_ignored_files_themed(variant):
 def test_identifier_under_caret_keeps_text_background(variant):
     a = attrs(ET.fromstring(scheme_xml(variant, P)))["IDENTIFIER_UNDER_CARET_ATTRIBUTES"]
     assert "BACKGROUND" not in a  # a tinted background would drop token contrast below the floor
+
+
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_vscode_role_mapping(variant):
+    v = P["variants"][variant]
+    root = ET.fromstring(scheme_xml(variant, P))
+    a, c = attrs(root), colors(root)
+    tok = {k: hx(t["color"]) for k, t in v["tokens"].items()}
+    assert a["DEFAULT_IDENTIFIER"]["FOREGROUND"] == tok["variable"]
+    assert a["DEFAULT_INSTANCE_FIELD"]["FOREGROUND"] == tok["variable"]
+    assert a["DEFAULT_METADATA"]["FOREGROUND"] == tok["function"]
+    assert a["DEFAULT_SEMICOLON"]["FOREGROUND"] == hx(v["fg"])
+    assert c["LINE_NUMBER_ON_CARET_ROW_COLOR"] == tok["type"]
+    assert c["CARET_COLOR"] == hx(v["accent"])
