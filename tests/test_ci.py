@@ -29,3 +29,9 @@ def test_gradle_runs_python_build_and_reads_token_from_env():
     assert "tools/build.py" in kts
     assert 'environmentVariable("PUBLISH_TOKEN")' in kts
     assert 'sinceBuild = "233"' in kts
+
+
+def test_gradle_python_interpreter_is_configurable():
+    kts = (ROOT / "build.gradle.kts").read_text()
+    assert 'gradleProperty("python")' in kts
+    assert '"python3", "tools/build.py"' not in kts  # hard-coded python3 breaks Windows builds

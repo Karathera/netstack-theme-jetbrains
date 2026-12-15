@@ -72,14 +72,37 @@ def delta_e(a: str, b: str, vision: str = "normal") -> float:
     return math.dist(_lab(_simulate(a, m)), _lab(_simulate(b, m)))
 
 
+TOKENS = ("keyword", "function", "type", "string", "constant", "comment")
+UI_KEYS = ("panel", "panel_alt", "border", "fg_muted", "selection", "selection_inactive",
+           "editor_selection", "caret_row", "line_number", "diff_inserted", "diff_deleted", "diff_modified")
+
+
+def _hex_at(d: dict, key: str, path: str) -> str:
+    # Name the full key path so a bad edit to palette.json points straight at the line to fix.
+    if key not in d:
+        raise PaletteError(f"missing {path}.{key}")
+    try:
+        return norm_hex(d[key])
+    except (ValueError, AttributeError) as e:
+        raise PaletteError(f"{path}.{key}: {e}") from None
+
+
 def load_palette(path: Path = ROOT / "palette.json") -> dict:
     p = json.loads(Path(path).read_text())
-    for v in p["variants"].values():
+    for name in ("dark", "hc"):
+        base = f"variants.{name}"
+        v = p.get("variants", {}).get(name)
+        if v is None:
+            raise PaletteError(f"missing {base}")
         for k in ("bg", "fg", "accent"):
-            v[k] = norm_hex(v[k])
-        for t in v["tokens"].values():
-            t["color"] = norm_hex(t["color"])
-        v["ui"] = {k: norm_hex(c) for k, c in v["ui"].items()}
+            v[k] = _hex_at(v, k, base)
+        for t in TOKENS:
+            tok = v.get("tokens", {}).get(t)
+            if tok is None:
+                raise PaletteError(f"missing {base}.tokens.{t}")
+            tok["color"] = _hex_at(tok, "color", f"{base}.tokens.{t}")
+        ui = v.get("ui", {})
+        v["ui"] = {k: _hex_at(ui, k, f"{base}.ui") for k in UI_KEYS}
     return p
 
 
@@ -88,9 +111,11 @@ def check_palette(p: dict) -> None:
     for vname, v in p["variants"].items():
         for tname, t in v["tokens"].items():
             floor = v["min_contrast_comment"] if tname == "comment" else v["min_contrast"]
-            c = contrast(t["color"], v["bg"])
-            if c < floor:
-                problems.append(f"{vname}: {tname} {t['color']} contrast {c:.2f} < {floor}")
+            # The caret line is where you type, so tokens must stay readable on it too.
+            for bg_name, bg in (("bg", v["bg"]), ("caret_row", v["ui"]["caret_row"])):
+                c = contrast(t["color"], bg)
+                if c < floor:
+                    problems.append(f"{vname}: {tname} {t['color']} on {bg_name} contrast {c:.2f} < {floor}")
         colors = {"text": v["fg"], **{k: t["color"] for k, t in v["tokens"].items()}}
         for (a, ca), (b, cb) in itertools.combinations(colors.items(), 2):
             for vision in CVD:

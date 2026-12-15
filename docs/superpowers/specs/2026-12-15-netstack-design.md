@@ -21,7 +21,7 @@ them daily and lists them publicly. Claude does all of the writing and building.
 - Using CD Projekt trademarks ("Cyberpunk", "Cyberpunk 2077") in the name, logo or
   marketing, or any of the game's art, logos, fonts or screenshots.
 - Unreadable neon: any syntax token under 4.5:1 contrast against the editor background
-  (comments in Dark are the one exception at 4.3:1, which is a common convention).
+  (checked on the caret line too).
 
 ## Constraints
 - Marketplace approval: original name; no "Plugin"/"IntelliJ"/JetBrains product names;
@@ -51,15 +51,15 @@ Dark bg `#0D0B16`, text `#E6E3EF`; HC bg `#000000`, text `#FFFFFF`.
 
 | Token    | Dark      | HC        | Style  |
 |----------|-----------|-----------|--------|
-| keyword           | `#F50354` (red)          | `#FF5B75` | bold   |
+| keyword           | `#F50354` (red)          | `#FF6675` | bold   |
 | function          | `#6B6DFF` (violet-blue)  | `#8A8FFF` | —      |
-| type              | `#0AAE85` (teal)         | `#02AE80` | —      |
+| type              | `#0AAE85` (teal)         | `#05B888` | —      |
 | string            | `#65FF9F` (bright green) | `#55FF98` | —      |
 | constant / number | `#FF8A2B` (orange)       | `#FF912D` | —      |
-| comment           | `#77729A` (grey)         | `#A6A1C8` | italic |
+| comment           | `#7D78A2` (grey)         | `#A6A1C8` | italic |
 | accent            | `#F1E43A`                | `#FFF04D` | caret, selection, active tab |
 
-Contrast: every Dark syntax color ≥4.5:1 except comments (4.3:1); every HC color ≥7:1.
+Contrast (on both the editor background and the caret line): every Dark syntax color ≥4.5:1; every HC color ≥7:1.
 Separation check (Machado 2009 CVD simulation, CIELAB ΔE): the worst pair of syntax tokens
 across normal, deutan, protan and tritan vision is ≥18 (accent vs text under tritan: 16.8).
 
@@ -81,3 +81,8 @@ Exact UI key coverage, diff/VCS colors, logo artwork, README screenshots.
 | 10 | IntelliJ Platform Gradle Plugin 2.20.1, target IDE `intellijIdea("2026.3")` | `intellijIdeaCommunity` | Versions shown in JetBrains' Gradle plugin docs (retrieved 2026-12-15); recheck for a newer 2.x before first CI run |
 | 11 | Gradle wrapper 9.0.0 | Local Gradle 8.14 | Gradle plugin 2.x requires Gradle ≥9.0.0 |
 | 12 | Placeholder plugin ID `com.netstack.theme`, vendor email/URL TODO | — | Owner supplies real vendor details before upload |
+| 13 | Every `DEFAULT_*` language key mapped to a palette role | Set only the main ~17 keys | Final review: unset keys inherit Darcula colors (e.g. purple fields, orange semicolons) in Java/Kotlin/Python/C |
+| 14 | Contrast also checked on the caret line; Dark comment → `#7D78A2`, HC keyword → `#FF6675`, HC type → `#05B888`, caret rows darker | Check editor background only | Final review: HC keyword fell to 6.2:1 on the line being edited |
+| 15 | Identifier-under-caret = accent underline, no background tint | Tinted background | A tint drops token contrast below the floor |
+| 16 | Gradle Python interpreter configurable (`-Ppython=`; default `py` on Windows) | Hard-coded `python3` | Owner's desktop runs Windows |
+| 17 | Build renders all four files in memory, then writes atomically; palette errors name the key path | Write as generated | Final review: a missing key left a half-updated theme set |

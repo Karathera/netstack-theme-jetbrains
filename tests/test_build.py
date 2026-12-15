@@ -30,3 +30,16 @@ def test_build_fails_without_writing(tmp_path):
     assert r.returncode == 1
     assert "string" in r.stderr
     assert list(out.iterdir()) == []
+
+
+def test_build_missing_key_writes_nothing(tmp_path):
+    p = json.loads((ROOT / "palette.json").read_text())
+    del p["variants"]["hc"]["ui"]["diff_modified"]
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(p))
+    out = tmp_path / "out"
+    out.mkdir()
+    r = run(bad, out)
+    assert r.returncode == 1
+    assert "variants.hc.ui.diff_modified" in r.stderr and "Traceback" not in r.stderr
+    assert list(out.iterdir()) == []

@@ -6,8 +6,22 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
-FONTS = {None: "DejaVuSansMono.ttf", "1": "DejaVuSansMono-Bold.ttf", "2": "DejaVuSansMono-Oblique.ttf"}
+FONT_DIRS = [Path("/usr/share/fonts/truetype/dejavu"), Path("C:/Windows/Fonts"),
+             Path("/Library/Fonts"), Path.home() / "Library/Fonts"]
+# Regular, bold, italic file names per family, in order of preference.
+FAMILIES = [
+    ("DejaVuSansMono.ttf", "DejaVuSansMono-Bold.ttf", "DejaVuSansMono-Oblique.ttf"),
+    ("consola.ttf", "consolab.ttf", "consolai.ttf"),
+    ("JetBrainsMono-Regular.ttf", "JetBrainsMono-Bold.ttf", "JetBrainsMono-Italic.ttf"),
+]
+
+
+def find_fonts(dirs=None) -> dict | None:
+    for d in dirs or FONT_DIRS:
+        for reg, bold, ital in FAMILIES:
+            if all((Path(d) / f).exists() for f in (reg, bold, ital)):
+                return {None: Path(d) / reg, "1": Path(d) / bold, "2": Path(d) / ital}
+    return None
 
 # Token name -> scheme attribute that colors it. Reading the XML (not palette.json) means the
 # image shows what the IDE will actually draw.
@@ -61,7 +75,11 @@ def render_preview(scheme_path: Path, out: Path, size: int = 18) -> tuple[Path, 
     name, attrs = _scheme(scheme_path)
     text = attrs["TEXT"]
     bg, fg = _rgb(text["BACKGROUND"]), _rgb(text["FOREGROUND"])
-    fonts = {k: ImageFont.truetype(str(FONT_DIR / f), size) for k, f in FONTS.items()}
+    found = find_fonts()
+    if found is None:
+        raise RuntimeError("no monospace font with regular/bold/italic found; see FAMILIES in tools/preview.py")
+    found["3"] = found["1"]  # bold-italic falls back to bold
+    fonts = {k: ImageFont.truetype(str(f), size) for k, f in found.items()}
     cw, lh, pad = fonts[None].getlength("M"), int(size * 1.6), 28
     width = int(pad * 2 + cw * max(sum(len(s) for s, _ in line) for line in SAMPLE if line))
     img = Image.new("RGB", (width, pad * 2 + lh * len(SAMPLE)), bg)

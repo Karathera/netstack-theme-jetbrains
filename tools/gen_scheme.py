@@ -15,7 +15,25 @@ TOKEN_KEYS = {
     "type": ["DEFAULT_CLASS_NAME", "DEFAULT_INTERFACE_NAME", "DEFAULT_CLASS_REFERENCE"],
     "string": ["DEFAULT_STRING", "DEFAULT_VALID_STRING_ESCAPE"],
     "constant": ["DEFAULT_NUMBER", "DEFAULT_CONSTANT", "DEFAULT_STATIC_FIELD"],
-    "comment": ["DEFAULT_LINE_COMMENT", "DEFAULT_BLOCK_COMMENT", "DEFAULT_DOC_COMMENT"],
+    "comment": ["DEFAULT_LINE_COMMENT", "DEFAULT_BLOCK_COMMENT", "DEFAULT_DOC_COMMENT", "DEFAULT_DOC_MARKUP"],
+}
+
+# Every other DefaultLanguageHighlighterColors key. Unset keys fall back to Darcula's own colors,
+# which would leak non-palette (and lower-contrast) colors into Java, Kotlin, Python, C and markup.
+# Roles: a token name, "fg" (body text) or "muted" (punctuation); optional font type and effect.
+EXTRA_KEYS = {
+    "DEFAULT_IDENTIFIER": ("fg",), "DEFAULT_LOCAL_VARIABLE": ("fg",),
+    "DEFAULT_REASSIGNED_LOCAL_VARIABLE": ("fg", None, "1"), "DEFAULT_GLOBAL_VARIABLE": ("fg", "1"),
+    "DEFAULT_PARAMETER": ("fg", "2"), "DEFAULT_REASSIGNED_PARAMETER": ("fg", "2", "1"),
+    "DEFAULT_INSTANCE_FIELD": ("fg",),
+    "DEFAULT_OPERATION_SIGN": ("fg",), "DEFAULT_BRACES": ("fg",), "DEFAULT_PARENTHS": ("fg",),
+    "DEFAULT_BRACKETS": ("fg",), "DEFAULT_DOT": ("muted",), "DEFAULT_SEMICOLON": ("muted",),
+    "DEFAULT_COMMA": ("muted",), "DEFAULT_LABEL": ("constant", "2"),
+    "DEFAULT_DOC_COMMENT_TAG": ("comment", "3"), "DEFAULT_DOC_COMMENT_TAG_VALUE": ("type", "2"),
+    "DEFAULT_INVALID_STRING_ESCAPE": ("keyword", None, WAVE_UNDERSCORE),
+    "DEFAULT_PREDEFINED_SYMBOL": ("function", "2"), "DEFAULT_HIGHLIGHTED_REFERENCE": ("string", None, "1"),
+    "DEFAULT_METADATA": ("accent",), "DEFAULT_TAG": ("keyword",), "DEFAULT_ATTRIBUTE": ("type",),
+    "DEFAULT_ENTITY": ("constant",),
 }
 
 
@@ -50,7 +68,7 @@ def scheme_xml(variant: str, p: dict) -> str:
         ("DELETED_LINES_COLOR", t["keyword"]["color"]),
         ("FILESTATUS_ADDED", t["string"]["color"]), ("FILESTATUS_MODIFIED", t["function"]["color"]),
         ("FILESTATUS_DELETED", u["fg_muted"]), ("FILESTATUS_UNKNOWN", t["constant"]["color"]),
-        ("FILESTATUS_IGNORED", u["line_number"]),
+        ("FILESTATUS_IDEA_FILESTATUS_IGNORED", u["line_number"]),
     ]:
         ET.SubElement(cols, "option", name=name, value=_h(val))
 
@@ -59,15 +77,23 @@ def scheme_xml(variant: str, p: dict) -> str:
     for token, keys in TOKEN_KEYS.items():
         for key in keys:
             _attr(attrs, key, FOREGROUND=tc[token], FONT_TYPE=FONT_TYPE[t[token]["style"]])
-    _attr(attrs, "DEFAULT_IDENTIFIER", FOREGROUND=_h(v["fg"]))
-    _attr(attrs, "DEFAULT_PARAMETER", FOREGROUND=_h(v["fg"]), FONT_TYPE="2")
+    roles = {"fg": _h(v["fg"]), "muted": _h(u["fg_muted"]), "accent": _h(v["accent"]), **tc}
+    for key, (role, *rest) in EXTRA_KEYS.items():
+        font, effect = (rest + [None, None])[:2]
+        # Effects use the text's own color so underlines stay as distinct as the token itself.
+        _attr(attrs, key, FOREGROUND=roles[role], FONT_TYPE=font,
+              EFFECT_COLOR=roles[role] if effect else None, EFFECT_TYPE=effect)
     _attr(attrs, "ERRORS_ATTRIBUTES", EFFECT_COLOR=tc["keyword"], EFFECT_TYPE=WAVE_UNDERSCORE,
           ERROR_STRIPE_COLOR=tc["keyword"])
     _attr(attrs, "WARNING_ATTRIBUTES", EFFECT_COLOR=tc["constant"], EFFECT_TYPE=WAVE_UNDERSCORE,
           ERROR_STRIPE_COLOR=tc["constant"])
     _attr(attrs, "SEARCH_RESULT_ATTRIBUTES", BACKGROUND=_h(u["editor_selection"]),
           ERROR_STRIPE_COLOR=_h(v["accent"]))
-    _attr(attrs, "IDENTIFIER_UNDER_CARET_ATTRIBUTES", BACKGROUND=_h(u["selection"]))
+    # Underline rather than tint: a tinted background would pull token contrast below the floor.
+    _attr(attrs, "IDENTIFIER_UNDER_CARET_ATTRIBUTES", EFFECT_COLOR=_h(v["accent"]), EFFECT_TYPE="1",
+          ERROR_STRIPE_COLOR=_h(v["accent"]))
+    _attr(attrs, "TEXT_SEARCH_RESULT_ATTRIBUTES", BACKGROUND=_h(u["editor_selection"]),
+          ERROR_STRIPE_COLOR=_h(v["accent"]))
     _attr(attrs, "MATCHED_BRACE_ATTRIBUTES", FOREGROUND=_h(v["accent"]), FONT_TYPE="1")
     _attr(attrs, "CONSOLE_NORMAL_OUTPUT", FOREGROUND=_h(v["fg"]))
     _attr(attrs, "CONSOLE_ERROR_OUTPUT", FOREGROUND=tc["keyword"])

@@ -16,7 +16,11 @@ dependencies {
 
 // Theme files are generated from palette.json; regenerate before every resource copy so they can't go stale.
 val generateThemes by tasks.registering(Exec::class) {
-    commandLine("python3", "tools/build.py")
+    // Windows usually has `py` or `python`, not `python3`; override with -Ppython=... or in gradle.properties.
+    val python = providers.gradleProperty("python").orElse(
+        if (System.getProperty("os.name").startsWith("Windows")) "py" else "python3"
+    )
+    commandLine(python.get(), "-B", "tools/build.py")
     inputs.file("palette.json")
     inputs.dir("tools")
     outputs.dir("src/main/resources/themes")
