@@ -1,0 +1,67 @@
+{
+  "min_delta_e": 15.0,
+  "variants": {
+    "dark": {
+      "name": "Netstack Dark",
+      "file": "NetstackDark",
+      "min_contrast": 4.5,
+      "min_contrast_comment": 4.3,
+      "bg": "#0D0B16",
+      "fg": "#E6E3EF",
+      "accent": "#F1E43A",
+      "tokens": {
+        "keyword":  {"color": "#F50354", "style": "bold"},
+        "function": {"color": "#6B6DFF", "style": null},
+        "type":     {"color": "#0AAE85", "style": null},
+        "string":   {"color": "#65FF9F", "style": null},
+        "constant": {"color": "#FF8A2B", "style": null},
+        "comment":  {"color": "#77729A", "style": "italic"}
+      },
+      "ui": {
+        "panel": "#110F1C",
+        "panel_alt": "#171428",
+        "border": "#24223A",
+        "fg_muted": "#9A96B5",
+        "selection": "#2C2650",
+        "selection_inactive": "#1E1A33",
+        "editor_selection": "#3B3517",
+        "caret_row": "#151225",
+        "line_number": "#4E4A6B",
+        "diff_inserted": "#0F2A1C",
+        "diff_deleted": "#33101A",
+        "diff_modified": "#1A1D40"
+      }
+    },
+    "hc": {
+      "name": "Netstack High Contrast",
+      "file": "NetstackHighContrast",
+      "min_contrast": 7.0,
+      "min_contrast_comment": 7.0,
+      "bg": "#000000",
+      "fg": "#FFFFFF",
+      "accent": "#FFF04D",
+      "tokens": {
+        "keyword":  {"color": "#FF5B75", "style": "bold"},
+        "function": {"color": "#8A8FFF", "style": null},
+        "type":     {"color": "#02AE80", "style": null},
+        "string":   {"color": "#55FF98", "style": null},
+        "constant": {"color": "#FF912D", "style": null},
+        "comment":  {"color": "#A6A1C8", "style": "italic"}
+      },
+      "ui": {
+        "panel": "#000000",
+        "panel_alt": "#0E0C17",
+        "border": "#5A5675",
+        "fg_muted": "#C9C6DD",
+        "selection": "#3A3270",
+        "selection_inactive": "#262046",
+        "editor_selection": "#4A4300",
+        "caret_row": "#141024",
+        "line_number": "#8A86A8",
+        "diff_inserted": "#003D1F",
+        "diff_deleted": "#4D0016",
+        "diff_modified": "#1F2466"
+      }
+    }
+  }
+}
